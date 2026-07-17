@@ -34,6 +34,25 @@ function lawyerName(lawyer: ApiLawyer) {
   return typeof user === 'object' ? user.name : 'Unnamed Lawyer'
 }
 
+function LawyerAvatar({ lawyer, name, sizeClass }: { lawyer: ApiLawyer; name: string; sizeClass: string }) {
+  const [imgFailed, setImgFailed] = useState(false)
+  if (lawyer.profile_image && !imgFailed) {
+    return (
+      <img
+        src={lawyer.profile_image}
+        alt={name}
+        className={`${sizeClass} rounded-full object-cover shrink-0 bg-accent/50`}
+        onError={() => setImgFailed(true)}
+      />
+    )
+  }
+  return (
+    <div className={`${sizeClass} rounded-full bg-accent/50 flex items-center justify-center text-white font-semibold shrink-0`}>
+      {initials(name)}
+    </div>
+  )
+}
+
 export default function LawyersPage() {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
   const [searchQuery, setSearchQuery] = useState('')
@@ -85,9 +104,7 @@ export default function LawyersPage() {
   const LawyerCard = ({ lawyer }: { lawyer: ApiLawyer }) => (
     <motion.div variants={itemVariants} className="card-interactive h-full">
       <div className="flex items-start justify-between mb-4">
-        <div className="w-12 h-12 rounded-full bg-accent/50 flex items-center justify-center text-white font-semibold text-sm">
-          {initials(lawyerName(lawyer))}
-        </div>
+        <LawyerAvatar lawyer={lawyer} name={lawyerName(lawyer)} sizeClass="w-12 h-12 text-sm" />
         <Badge variant="success" size="sm">Available</Badge>
       </div>
 
@@ -156,11 +173,10 @@ export default function LawyersPage() {
               <button
                 key={specialty}
                 onClick={() => setSelectedSpecialty(specialty)}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-smooth ${
-                  selectedSpecialty === specialty
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition-smooth ${selectedSpecialty === specialty
                     ? 'bg-accent text-white'
                     : 'bg-surface border border-border text-foreground hover:border-border-hover'
-                }`}
+                  }`}
               >
                 {specialty}
               </button>
@@ -214,9 +230,7 @@ export default function LawyersPage() {
                 ) : (
                   <motion.div key={lawyer._id} variants={itemVariants} className="card-interactive p-6 flex items-start justify-between">
                     <div className="flex gap-4 flex-1">
-                      <div className="w-16 h-16 rounded-full  bg-accent/50 flex items-center justify-center text-white font-semibold shrink-0">
-                        {initials(lawyerName(lawyer))}
-                      </div>
+                      <LawyerAvatar lawyer={lawyer} name={lawyerName(lawyer)} sizeClass="w-16 h-16" />
                       <div className="flex-1">
                         <div className="flex items-center justify-between mb-1">
                           <h3 className="text-lg font-semibold text-foreground">{lawyerName(lawyer)}</h3>
