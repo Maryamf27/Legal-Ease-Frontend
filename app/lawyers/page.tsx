@@ -8,6 +8,7 @@ import { LinkButton } from '@/components/link-button'
 import { Badge } from '@/components/ui/badge'
 import { Navbar } from '@/components/navbar'
 import { lawyersApi, ApiLawyer, ApiError } from '@/lib/api'
+import { LawyerAvatar } from '@/components/lawyer-avatar'
 
 const SPECIALTIES = [
   'All',
@@ -19,39 +20,13 @@ const SPECIALTIES = [
   'Immigration Law',
 ]
 
-function initials(name?: string) {
-  if (!name) return '??'
-  return name
-    .split(' ')
-    .map((n) => n[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase()
-}
+
 
 function lawyerName(lawyer: ApiLawyer) {
   const user = lawyer.user_id
   return typeof user === 'object' ? user.name : 'Unnamed Lawyer'
 }
 
-function LawyerAvatar({ lawyer, name, sizeClass }: { lawyer: ApiLawyer; name: string; sizeClass: string }) {
-  const [imgFailed, setImgFailed] = useState(false)
-  if (lawyer.profile_image && !imgFailed) {
-    return (
-      <img
-        src={lawyer.profile_image}
-        alt={name}
-        className={`${sizeClass} rounded-full object-cover shrink-0 bg-accent/50`}
-        onError={() => setImgFailed(true)}
-      />
-    )
-  }
-  return (
-    <div className={`${sizeClass} rounded-full bg-accent/50 flex items-center justify-center text-white font-semibold shrink-0`}>
-      {initials(name)}
-    </div>
-  )
-}
 
 export default function LawyersPage() {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
@@ -174,8 +149,8 @@ export default function LawyersPage() {
                 key={specialty}
                 onClick={() => setSelectedSpecialty(specialty)}
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-smooth ${selectedSpecialty === specialty
-                    ? 'bg-accent text-white'
-                    : 'bg-surface border border-border text-foreground hover:border-border-hover'
+                  ? 'bg-accent text-white'
+                  : 'bg-surface border border-border text-foreground hover:border-border-hover'
                   }`}
               >
                 {specialty}

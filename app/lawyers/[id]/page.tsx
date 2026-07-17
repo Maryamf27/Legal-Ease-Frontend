@@ -11,13 +11,10 @@ import { Modal } from '@/components/ui/modal'
 import { Navbar } from '@/components/navbar'
 import { useAuth } from '@/lib/auth-context'
 import { lawyersApi, appointmentsApi, ApiLawyer, ApiError } from '@/lib/api'
+import { LawyerAvatar } from '@/components/lawyer-avatar'
 
 const TIME_SLOTS = ['09:00', '10:30', '13:00', '14:30', '16:00']
 
-function initials(name?: string) {
-  if (!name) return '??'
-  return name.split(' ').map((n) => n[0]).join('').slice(0, 2).toUpperCase()
-}
 
 export default function LawyerDetailPage() {
   const params = useParams<{ id: string }>()
@@ -36,7 +33,6 @@ export default function LawyerDetailPage() {
   const [isBooking, setIsBooking] = useState(false)
   const [bookingError, setBookingError] = useState('')
   const [bookingSuccess, setBookingSuccess] = useState(false)
-  const [imgFailed, setImgFailed] = useState(false)
 
   useEffect(() => {
     if (!params?.id) return
@@ -136,18 +132,7 @@ export default function LawyerDetailPage() {
         {/* Header */}
         <motion.div variants={containerVariants} initial="hidden" animate="visible" className="card-base mb-8">
           <div className="flex flex-col md:flex-row gap-6 mb-6">
-            {lawyer.profile_image && !imgFailed ? (
-              <img
-                src={lawyer.profile_image}
-                alt={name}
-                className="w-24 h-24 rounded-full object-cover shrink-0 bg-accent/50"
-                onError={() => setImgFailed(true)}
-              />
-            ) : (
-              <div className="w-24 h-24 rounded-full bg-accent/50 flex items-center justify-center text-white font-bold text-3xl shrink-0">
-                {initials(name)}
-              </div>
-            )}
+            <LawyerAvatar lawyer={lawyer} name={name} sizeClass="w-24 h-24 text-3xl" />
             <div className="flex-1">
               <motion.h1 variants={itemVariants} className="text-4xl font-bold text-foreground mb-2">
                 {name}
@@ -312,8 +297,8 @@ export default function LawyerDetailPage() {
                     type="button"
                     onClick={() => setSelectedTime(time)}
                     className={`p-3 rounded-lg border transition-smooth ${selectedTime === time
-                        ? 'bg-accent text-white border-accent'
-                        : 'border-border bg-surface hover:border-border-hover'
+                      ? 'bg-accent text-white border-accent'
+                      : 'border-border bg-surface hover:border-border-hover'
                       }`}
                   >
                     {time}
@@ -331,8 +316,8 @@ export default function LawyerDetailPage() {
                     type="button"
                     onClick={() => setConsultationType(t)}
                     className={`p-3 rounded-lg border transition-smooth flex items-center justify-center gap-2 ${consultationType === t
-                        ? 'bg-accent text-white border-accent'
-                        : 'border-border bg-surface hover:border-border-hover'
+                      ? 'bg-accent text-white border-accent'
+                      : 'border-border bg-surface hover:border-border-hover'
                       }`}
                   >
                     {t === 'Video' ? <Video className="w-4 h-4" /> : <Users className="w-4 h-4" />} {t}
