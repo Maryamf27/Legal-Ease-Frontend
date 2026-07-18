@@ -203,23 +203,27 @@ export default function LawyersPage() {
                 viewMode === 'grid' ? (
                   <LawyerCard key={lawyer._id} lawyer={lawyer} />
                 ) : (
-                  <motion.div key={lawyer._id} variants={itemVariants} className="card-interactive p-6 flex items-start justify-between">
-                    <div className="flex gap-4 flex-1">
-                      <LawyerAvatar lawyer={lawyer} name={lawyerName(lawyer)} sizeClass="w-16 h-16" />
-                      <div className="flex-1">
-                        <div className="flex items-center justify-between mb-1">
-                          <h3 className="text-lg font-semibold text-foreground">{lawyerName(lawyer)}</h3>
+                  <motion.div
+                    key={lawyer._id}
+                    variants={itemVariants}
+                    className="card-interactive p-4 sm:p-6 flex flex-col sm:flex-row sm:items-start gap-4"
+                  >
+                    <div className="flex gap-4 flex-1 min-w-0">
+                      <LawyerAvatar lawyer={lawyer} name={lawyerName(lawyer)} sizeClass="w-14 h-14 sm:w-16 sm:h-16 shrink-0" />
+                      <div className="flex-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2 mb-1">
+                          <h3 className="text-lg font-semibold text-foreground truncate max-w-full">{lawyerName(lawyer)}</h3>
                           <Badge variant="success" size="sm">Available</Badge>
                         </div>
-                        <p className="text-muted mb-2">{lawyer.specialization?.[0] || 'General Practice'}</p>
-                        <div className="flex items-center gap-4 mb-2 text-sm">
+                        <p className="text-muted mb-2 truncate">{lawyer.specialization?.[0] || 'General Practice'}</p>
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-2 text-sm">
                           {lawyer.city && (
                             <span className="flex items-center gap-1 text-muted">
-                              <MapPin className="w-4 h-4" /> {lawyer.city}
+                              <MapPin className="w-4 h-4 shrink-0" /> {lawyer.city}
                             </span>
                           )}
                           <span className="flex items-center gap-1">
-                            <Star className="w-4 h-4 fill-warning text-warning" />
+                            <Star className="w-4 h-4 fill-warning text-warning shrink-0" />
                             <span className="font-semibold">{lawyer.average_rating?.toFixed(1) ?? '0.0'}</span>
                             <span className="text-muted">({lawyer.total_reviews ?? 0})</span>
                           </span>
@@ -227,8 +231,8 @@ export default function LawyersPage() {
                         <p className="text-sm text-muted line-clamp-1">{lawyer.bio || 'No bio provided yet.'}</p>
                       </div>
                     </div>
-                    <div className="flex flex-col items-end gap-3 shrink-0 ml-4">
-                      <p className="font-semibold text-foreground">${lawyer.fee_per_hour}/hr</p>
+                    <div className="flex flex-row sm:flex-col items-center sm:items-end justify-between sm:justify-start gap-3 shrink-0 sm:ml-4 pt-2 sm:pt-0 border-t sm:border-t-0 border-border">
+                      <p className="font-semibold text-foreground whitespace-nowrap">${lawyer.fee_per_hour}/hr</p>
                       <LinkButton variant="primary" size="sm" href={`/lawyers/${lawyer._id}`}>
                         Book
                       </LinkButton>

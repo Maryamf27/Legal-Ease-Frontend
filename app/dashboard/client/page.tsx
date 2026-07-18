@@ -169,7 +169,7 @@ function ClientDashboardContent() {
                   {appointments.map((appointment) => (
                     <motion.div
                       key={appointment._id}
-                      className="card-interactive p-4 flex items-start justify-between"
+                      className="card-interactive p-4 flex items-start justify-between flex-col sm:flex-row sm:items-start sm:justify-between gap-4 "
                     >
                       <div className="flex items-start gap-4">
                         <div className="w-12 h-12 rounded-full bg-accent/50 flex items-center justify-center text-white font-semibold text-sm shrink-0">
@@ -189,7 +189,7 @@ function ClientDashboardContent() {
                           </div>
                         </div>
                       </div>
-                      <div className="flex flex-col items-end gap-2">
+                      <div className="flex flex-row sm:flex-col justify-between items-center gap-8">
                         <Badge variant={statusVariant(appointment.status)} size="sm">
                           {appointment.status}
                         </Badge>
