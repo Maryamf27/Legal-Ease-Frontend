@@ -1,5 +1,4 @@
 'use client'
-
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react'
 import {
   ApiUser,
@@ -46,7 +45,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<ApiUser | null>(null)
   const [isLoading, setIsLoading] = useState(true)
 
-  // On mount, hydrate from localStorage, then verify the token is still valid.
   useEffect(() => {
     const stored = getStoredUser<ApiUser>()
     const token = getToken()
@@ -63,7 +61,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           setStoredUser(freshUser)
         })
         .catch(() => {
-          // Token invalid/expired
           clearToken()
           setUser(null)
         })
@@ -84,7 +81,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const register = useCallback(
     async (data: { name: string; email: string; password: string; role: 'client' | 'lawyer'; phone?: string }) => {
       await authApi.register(data)
-      // Registration doesn't return a token, so log the new user in right after.
       return login(data.email, data.password)
     },
     [login]
@@ -92,7 +88,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const logout = useCallback(() => {
     authApi.logout().catch(() => {
-      /* stateless JWT — ignore network errors on logout */
     })
     clearToken()
     setUser(null)

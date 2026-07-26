@@ -52,9 +52,6 @@ export const Modal: React.FC<ModalProps> = ({
             onClick={onClose}
             className="fixed inset-0 bg-black/40 backdrop-blur-sm z-40"
           />
-
-          {/* Positioning wrapper: flex-centers the modal and adds viewport padding
-              so the modal never touches the screen edges on any device */}
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
@@ -62,8 +59,6 @@ export const Modal: React.FC<ModalProps> = ({
               exit={{ opacity: 0, scale: 0.95 }}
               className={cn('w-full', sizeMap[size])}
             >
-              {/* Inner card: capped to viewport height, scrolls internally
-                  if content (like a long form) is taller than the screen */}
               <div
                 className={cn(
                   'card-base w-full max-h-[90vh] overflow-y-auto flex flex-col',

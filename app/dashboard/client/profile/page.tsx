@@ -40,25 +40,18 @@ function ClientProfilePageContent() {
     setSaved(false);
     setProfile((prev) => ({ ...prev, [field]: value }));
   };
-
-  // Uploads straight to Cloudinary via the backend the moment a file is
-  // selected, mirroring the lawyer profile photo flow — no need to wait for
-  // "Save Profile". Image is automatically compressed before uploading.
   const handleImageUpload = async (file: File | null) => {
     if (!file) return;
     setImageUploadError("");
     setUploadingImage(true);
 
     try {
-      // Validate file before compression
       const validation = validateImageFile(file);
       if (!validation.valid) {
         setImageUploadError(validation.error || "Invalid file");
         setUploadingImage(false);
         return;
       }
-
-      // Compress image to base64
       const base64Image = await compressImageToBase64(file, {
         maxWidth: 512,
         maxHeight: 512,

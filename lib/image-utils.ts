@@ -1,7 +1,3 @@
-/**
- * Image compression and validation utilities for profile uploads
- */
-
 export interface ImageCompressionOptions {
   maxWidth?: number
   maxHeight?: number
@@ -15,14 +11,6 @@ const DEFAULT_OPTIONS: ImageCompressionOptions = {
   maxSizeMB: 2,
   quality: 0.8,
 }
-
-/**
- * Compress an image file and convert to base64 data URL
- * 
- * @param file - The image file to compress
- * @param options - Compression options
- * @returns Promise<string> - Base64 data URL
- */
 export async function compressImageToBase64(
   file: File,
   options: ImageCompressionOptions = {}
@@ -30,13 +18,10 @@ export async function compressImageToBase64(
   const opts = { ...DEFAULT_OPTIONS, ...options }
 
   return new Promise((resolve, reject) => {
-    // Validate file type
     if (!file.type.startsWith('image/')) {
       reject(new Error('File must be an image'))
       return
     }
-
-    // Validate initial file size
     const maxBytes = (opts.maxSizeMB || 2) * 1024 * 1024
     if (file.size > maxBytes) {
       reject(new Error(`File size exceeds ${opts.maxSizeMB}MB limit`))
@@ -55,7 +40,6 @@ export async function compressImageToBase64(
           let width = img.width
           let height = img.height
 
-          // Calculate new dimensions while maintaining aspect ratio
           const maxW = opts.maxWidth || 512
           const maxH = opts.maxHeight || 512
 
@@ -82,12 +66,10 @@ export async function compressImageToBase64(
 
           ctx.drawImage(img, 0, 0, width, height)
 
-          // Convert to base64 with quality setting
           const quality = opts.quality || 0.8
           const base64 = canvas.toDataURL('image/jpeg', quality)
 
-          // Validate compressed size
-          const base64Size = base64.length * 0.75 // approximate bytes
+          const base64Size = base64.length * 0.75
           if (base64Size > maxBytes) {
             reject(new Error(`Compressed image still exceeds ${opts.maxSizeMB}MB limit`))
             return
@@ -113,10 +95,6 @@ export async function compressImageToBase64(
     reader.readAsDataURL(file)
   })
 }
-
-/**
- * Validate image file before upload
- */
 export function validateImageFile(file: File): { valid: boolean; error?: string } {
   if (!file) {
     return { valid: false, error: 'No file selected' }
@@ -131,7 +109,7 @@ export function validateImageFile(file: File): { valid: boolean; error?: string 
     return { valid: false, error: 'Only JPG, PNG, and WebP images are supported' }
   }
 
-  const maxSize = 5 * 1024 * 1024 // 5MB
+  const maxSize = 5 * 1024 * 1024 
   if (file.size > maxSize) {
     return { valid: false, error: 'Image must be smaller than 5MB' }
   }

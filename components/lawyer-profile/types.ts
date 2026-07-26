@@ -30,9 +30,7 @@ export interface LawyerProfile {
   verificationStatus: VerificationStatus;
   completionPercentage: number;
   fullName: string;
-  /** URL of a profile image already stored on the backend (before a new File is chosen) */
   existingProfileImageUrl: string;
-  /** URL of a certificate already stored on the backend (before a new File is chosen) */
   existingCertificateUrl: string;
 }
 

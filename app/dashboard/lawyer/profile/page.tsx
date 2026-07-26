@@ -152,10 +152,6 @@ export default function LawyerProfilePage() {
     if (profile.biography) updates.bio = profile.biography;
     if (profile.consultationTypes.length > 0) updates.consultation_types = profile.consultationTypes;
 
-    // Note: profile photo / certificate are NOT included here — they're
-    // uploaded immediately on selection via handleFileUpload() above,
-    // hitting POST /me/profile-image and POST /me/certificate directly.
-
     try {
       await lawyersApi.updateMyProfile(updates);
       setSaved(true);

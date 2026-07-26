@@ -43,7 +43,6 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-background overflow-hidden">
-      {/* Background Gradient */}
       <div className="fixed inset-0 pointer-events-none">
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl opacity-20" />
         <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl opacity-20" />
@@ -363,7 +362,6 @@ export default function Home() {
         </div>
         <div className="border-t border-border pt-8 flex flex-col md:flex-row items-center justify-between">
           <p className="text-sm text-muted">© 2024 LegalEase. All rights reserved.</p>
-          <p className="text-sm text-muted mt-4 md:mt-0">Made with ❤️ for legal professionals</p>
         </div>
       </footer>
     </main>

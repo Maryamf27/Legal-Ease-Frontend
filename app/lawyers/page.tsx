@@ -58,7 +58,7 @@ export default function LawyersPage() {
         .finally(() => {
           if (!cancelled) setIsLoading(false)
         })
-    }, 300) // small debounce so typing doesn't fire a request per keystroke
+    }, 300) 
 
     return () => {
       cancelled = true

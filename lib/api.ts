@@ -1,18 +1,8 @@
-/**
- * Central API client for the LegalEase backend (Express + MongoDB).
- *
- * All requests go to NEXT_PUBLIC_API_URL (defaults to the local backend on
- * port 5000). The JWT returned at login/register is stored in localStorage
- * and attached to every request as `Authorization: Bearer <token>`.
- */
-
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1'
 
 const TOKEN_KEY = 'legalease_token'
 const USER_KEY = 'legalease_user'
-
-// ── Token / user persistence (localStorage) ─────────────────────────────────
 
 export function getToken(): string | null {
   if (typeof window === 'undefined') return null
@@ -41,8 +31,6 @@ export function setStoredUser(user: unknown) {
   window.localStorage.setItem(USER_KEY, JSON.stringify(user))
 }
 
-// ── Core request helper ──────────────────────────────────────────────────────
-
 export class ApiError extends Error {
   status: number
   errors?: Record<string, string>
@@ -59,7 +47,7 @@ interface RequestOptions {
   method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
   body?: unknown
   query?: Record<string, string | number | boolean | undefined | null>
-  auth?: boolean // defaults to true — attach Bearer token if present
+  auth?: boolean 
 }
 
 function buildQuery(query?: RequestOptions['query']) {
@@ -97,15 +85,12 @@ export async function apiRequest<T = any>(path: string, options: RequestOptions 
       0
     )
   }
-
-  // 204 No Content
   if (res.status === 204) return undefined as unknown as T
 
   let data: any = null
   try {
     data = await res.json()
   } catch {
-    // non-JSON response
   }
 
   if (!res.ok) {
@@ -115,14 +100,6 @@ export async function apiRequest<T = any>(path: string, options: RequestOptions 
 
   return data as T
 }
-
-/**
- * Same transport as apiRequest, but for multipart/form-data uploads
- * (profile photo, bar certificate). Deliberately does NOT set a
- * Content-Type header — the browser sets one with the correct multipart
- * boundary automatically when the body is a FormData instance. Setting it
- * manually would break the upload.
- */
 async function apiUpload<T = any>(path: string, formData: FormData): Promise<T> {
   const headers: Record<string, string> = {}
   const token = getToken()
@@ -148,16 +125,12 @@ async function apiUpload<T = any>(path: string, formData: FormData): Promise<T> 
   } catch {
     // non-JSON response
   }
-
   if (!res.ok) {
     const message = data?.message || `Request failed with status ${res.status}`
     throw new ApiError(message, res.status, data?.errors)
   }
-
   return data as T
 }
-
-// ── Domain types (trimmed to what the UI needs) ──────────────────────────────
 
 export interface ApiUser {
   _id: string
@@ -211,7 +184,7 @@ export interface ApiNotification {
   createdAt: string
 }
 
-// ── Auth ──────────────────────────────────────────────────────────────────────
+// Auth
 
 export const authApi = {
   register: (data: { name: string; email: string; password: string; role: 'client' | 'lawyer'; phone?: string }) =>
@@ -242,7 +215,7 @@ export const authApi = {
 
 }
 
-// ── Lawyers ───────────────────────────────────────────────────────────────────
+// Lawyers 
 
 export const lawyersApi = {
   list: (query?: {
@@ -286,7 +259,7 @@ export const lawyersApi = {
   },
 }
 
-// ── Appointments ──────────────────────────────────────────────────────────────
+// Appointments
 
 export const appointmentsApi = {
   create: (data: {
@@ -313,7 +286,7 @@ export const appointmentsApi = {
   remove: (id: string) => apiRequest<void>(`/appointments/${id}`, { method: 'DELETE' }),
 }
 
-// ── Notifications ─────────────────────────────────────────────────────────────
+// Notifications
 
 export const notificationsApi = {
   list: () => apiRequest<{ notifications: ApiNotification[]; count: number }>('/notifications'),
@@ -322,7 +295,7 @@ export const notificationsApi = {
   remove: (id: string) => apiRequest(`/notifications/${id}`, { method: 'DELETE' }),
 }
 
-// ── Admin ─────────────────────────────────────────────────────────────────────
+// Admin
 
 export const adminApi = {
   stats: () =>

@@ -33,7 +33,6 @@ export default function ProfileHeader({
 
   const onFileSelected = (file: File | null) => {
     if (!file) return;
-    // Show an instant local preview while the upload is in flight.
     const objectUrl = URL.createObjectURL(file);
     setPreviewUrl(objectUrl);
     Promise.resolve(handleImageUpload(file)).finally(() => {
@@ -60,7 +59,6 @@ export default function ProfileHeader({
             aria-label="Change profile photo"
           >
             {displayUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
               <img src={displayUrl} alt="Profile" className="h-full w-full object-cover" />
             ) : (
               <span className="text-lg font-semibold text-gray-500">{getInitials(profile.fullName)}</span>

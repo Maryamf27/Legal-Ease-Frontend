@@ -5,11 +5,6 @@ import { useRouter } from 'next/navigation'
 import { useAuth } from '@/lib/auth-context'
 import type { ApiUser } from '@/lib/api'
 
-/**
- * Wrap a dashboard page in this to require authentication (and optionally a
- * specific role). Redirects to /login if not authenticated, or to the
- * person's own dashboard if they're logged in with the wrong role.
- */
 export function ProtectedRoute({
   role,
   children,

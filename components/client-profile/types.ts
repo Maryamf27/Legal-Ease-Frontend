@@ -4,9 +4,7 @@ export interface ClientProfile {
   phone: string;
   newPassword: string;
   confirmPassword: string;
-  /** Locally selected file, not yet uploaded (kept only during the upload call) */
   profileImage: File | null;
-  /** URL already stored on the backend (Cloudinary) */
   existingProfileImageUrl: string;
 }
 
